@@ -132,7 +132,7 @@ kite_settings:
 | `surfplan_adapter/` | 1314 | drop, except setting the bridle material |
 | `turbulence_config.jl` | 169 | drop; `init(use_turbulence = ...)` remains |
 | `photogrammetry.jl`, `ripple_metrics.jl` | 422 | drop |
-| `turn_rate_id.jl`, `delay_lag_fit.jl` | 525 | drop for now, see "Decision needed" |
+| `turn_rate_id.jl`, `delay_lag_fit.jl` | 525 | drop; stays in V3Kite, see "Decided" |
 | `ext/V3KiteMakieExt.jl` | 2348 | drop; one plot script in `examples/` |
 
 Dependencies that go: SymbolicAWEModels, CSV, DataFrames, HDF5, LaTeXStrings,
@@ -240,9 +240,7 @@ Each step is one pull request and ends with its check passing.
 
 - SingleLineKites has no beam wings and no flight replay. V3Kite keeps both, stays on
   SymbolicAWEModels, and remains a separate package.
-
-## Decision needed
-
-- **Home of the turn-rate identification** (`turn_rate_id.jl`, `delay_lag_fit.jl`). It
-  works on logs of any kite, and both controller packages use it. Recommendation: move
-  it to a shared package before the controller packages switch over.
+- The turn-rate identification (`turn_rate_id.jl`, `delay_lag_fit.jl`) stays in V3Kite for
+  now. The controller packages use it from there. Because V3Kite and SingleLineKites
+  cannot share an environment, scripts that use both need two environments and exchange
+  log files.
