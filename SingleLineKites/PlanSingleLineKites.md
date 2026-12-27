@@ -1,8 +1,9 @@
 # Plan: SingleLineKites.jl
 
 A Julia package that simulates any kite flown on one main tether with a kite control
-unit (KCU) below the bridle. It starts as a copy of V3Kite.jl at commit `fd73944`, keeps
-only the plant (load a kite, settle it, step it, read its state), and runs on
+unit (KCU) below the bridle. It starts as a copy of V3Kite.jl, pull request
+[87](https://github.com/OpenSourceAWE/V3Kite.jl/pull/87) at commit `801efcf`, keeps only
+the plant (load a kite, settle it, step it, read its state), and runs on
 [SymbolicAWEModels2.jl](https://github.com/ufechner7/SymbolicAWEModels2.jl) instead of
 SymbolicAWEModels.jl.
 
@@ -29,12 +30,18 @@ SimpleKiteControllers.jl).
 
 ## What SymbolicAWEModels2 changes
 
-It is not a drop-in replacement for V3Kite's purposes. V3Kite reads and writes the fields
-of a `SystemStructure` directly; SymbolicAWEModels2 has none. It has a `definition`, and
-the values of a run are accessed by name with `run_value` and `set_run_value!`. The code
-that touches the model must therefore be rewritten, not only renamed.
+V3Kite's `main` branch reads and writes the fields of a `SystemStructure` directly;
+SymbolicAWEModels2 has none. It has a `definition`, and the values of a run are accessed
+by name with `run_value` and `set_run_value!`. V3Kite's pull request 87 already makes this
+change, for the main branch of SymbolicAWEModels, and is therefore the starting point. It
+also brings KiteUtils 0.14, whose azimuth runs anti-clockwise seen from above, and the key
+`dynamics_type` in the geometry files. It is still an open draft, so later changes there
+must be taken over by hand.
 
-| V3Kite today | With SymbolicAWEModels2 |
+What remains is mainly settling, the model cache and the options that SymbolicAWEModels2
+does not have. The table compares V3Kite's `main` with SymbolicAWEModels2:
+
+| V3Kite `main` | With SymbolicAWEModels2 |
 | --- | --- |
 | `load_sys_struct_from_yaml` | `load_authoring`, then `SymbolicAWEModel(set, definition; transforms, vsm_set, aero)` |
 | `sys.segments[name].l0 = x` | `set_run_value!(sam, :segments, name, :rest_length, x)` |
@@ -56,8 +63,8 @@ Limits that this package inherits:
 - **`body_frame_damping`** can change during a run only for points that had a value at
   `init!`; zero is enough. The loader must set it before `init!`.
 - **Julia 1.13 or 1.14.** V3Kite supports 1.12 and 1.13.
-- **KiteUtils 0.14.2 or later**, while V3Kite allows only 0.13. The two packages cannot
-  share an environment. KitePodModels 0.4.3, AtmosphericModels 0.3.14 and
+- **KiteUtils 0.14.2 or later**, while V3Kite's `main` allows only 0.13, so the two
+  packages cannot share an environment until pull request 87 is merged. KitePodModels 0.4.3, AtmosphericModels 0.3.14 and
   WinchControllers 0.6.6 already allow KiteUtils 0.14.
 
 ## What ties V3Kite to the V3
@@ -190,14 +197,17 @@ SymbolicAWEModels after 1 s at a tolerance of 1e-8.
    and lift-to-drag ratio of the parked kite. Set the limits after seeing the first
    results.
 
-The reference results are stored as small Arrow files, with the package versions used.
+Use V3Kite at pull request 87 for the reference, not `main`: the changes in
+SymbolicAWEModels after 0.20.0 move the settled kite by about 7 cm, and the sign of the
+azimuth differs. The reference results are stored as small Arrow files, with the package
+versions used.
 
 ## Steps
 
 Each step is one pull request and ends with its check passing.
 
 1. **Create the repository.** Copy the V3Kite files that are kept in one commit that
-   cites `fd73944`; its 142 MB of history is not carried over. Use a new UUID, version
+   cites the copied commit; its 142 MB of history is not carried over. Use a new UUID, version
    0.1.0, Julia 1.13 and 1.14. Keep MPL-2.0, the authors and the copyright headers. Copy
    `bin/` and CI without the V3Kite-specific parts.
    *Check:* the environment resolves with SymbolicAWEModels2 in a fresh clone and in CI.
@@ -241,6 +251,6 @@ Each step is one pull request and ends with its check passing.
 - SingleLineKites has no beam wings and no flight replay. V3Kite keeps both, stays on
   SymbolicAWEModels, and remains a separate package.
 - The turn-rate identification (`turn_rate_id.jl`, `delay_lag_fit.jl`) stays in V3Kite for
-  now. The controller packages use it from there. Because V3Kite and SingleLineKites
-  cannot share an environment, scripts that use both need two environments and exchange
-  log files.
+  now. The controller packages use it from there. Until V3Kite's pull request 87 is
+  merged, V3Kite and SingleLineKites cannot share an environment: scripts that use both
+  need two environments and exchange log files.
