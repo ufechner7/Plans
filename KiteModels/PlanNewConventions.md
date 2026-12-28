@@ -55,8 +55,8 @@ quaternion, and the direction in which a positive steering signal turns the kite
 - [x] KiteControllers: merge #87 (Julia 1.14, drops 1.12).
 - [x] KiteModels: release `main` as 0.14.0.
 - [x] KiteControllers: allow `KiteModels = "0.14"` in `examples` and `test`. Released as 0.5.0.
-- [ ] KiteControllers: run the reference flights (see Verification) with KiteModels 0.14 and keep their output: it is the
-      reference for everything below. No saved output was found on 2026-12-28.
+- [x] KiteControllers: run the reference flights with KiteModels 0.14 and keep their output: it is the reference for
+      everything below. Stored on 2026-12-27, see [Reference flights](#reference-flights).
 - [x] KiteViewers: release 0.7.1, which allows KiteUtils 0.14. The default manifest for Julia 1.12 is gone.
 
 ## Step 2: KiteModels on KiteUtils 0.14 (#354)
@@ -150,6 +150,27 @@ Before each release, on Julia 1.14 locally and on 1.13 in CI:
 - [ ] Parking: `parking_4p.jl` and `parking_wind_dir.jl` keep the kite at the set azimuth for several wind directions.
 - [ ] Autopilot with the viewer: a kite turning to the right shows an increasing heading.
 - [ ] A log and a `save_state` file written with KiteUtils 0.13 still load. Their headings keep the old sign.
+
+### Reference flights
+
+The flights with the old conventions are stored in the KiteControllers.jl checkout, in the folder
+`output/reference-kitemodels-0.14.0/`. For each project it has the log `batch-<project>.arrow` and the key figures
+`batch-<project>_stats.yaml`; `README.txt` has the versions. Git ignores `output/`, so the folder exists only on the
+machine where the flights were run (`/home/ufechner/repos/KiteControllers.jl`). Do not delete it before step 5 is done.
+
+Run on 2026-12-27 with `examples/batch_pilot.jl`, 1000 s of simulated time, KiteControllers a5f4c7b, KiteModels 0.14.0,
+KiteUtils 0.13 and Julia 1.14.0-rc1 on Linux. `src`, `lib`, `data` and the example scripts of KiteControllers 0.5.0 are the
+same as in a5f4c7b. All flights ended without an error:
+
+| Project | Average power [W] | Cycles | Max. force [N] | Min. height [m] | Max. height [m] |
+|---|---|---|---|---|---|
+| hydra10_951 | 4824.96 | 4 | 3788.53 | 48.25 | 407.52 |
+| hydra20_426 | 5984.69 | 3 | 5291.64 | 73.56 | 499.65 |
+| hydra20_600_TI0 | 13211.04 | 4 | 7818.32 | 117.93 | 512.35 |
+| hydra20_920 | 11320.08 | 4 | 7803.25 | 110.07 | 517.42 |
+
+`batch_pilot.jl` writes new results to `output/batch-*` and does not touch the reference folder. The `batch-*` files that are
+directly in `output/` are from June to November 2026, made before KiteModels 0.14.0; do not use them as the reference.
 
 ## Risks
 
