@@ -81,7 +81,7 @@ definition, the azimuth, the orientation and the initial heading pass. In `test-
 
 ## Step 3: KiteUtils 0.15.0
 
-- [ ] Review and merge #195.
+- [x] Review and merge #195. Merged on 2026-12-28 (4728c6c).
 - [ ] Decide #196 (rename `fromW2SE`, keep `calc_heading_w` and `fromEG2W`?) before the release. Later it would need
       another breaking one.
 - [ ] Release as 0.15.0.
