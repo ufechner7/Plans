@@ -85,8 +85,7 @@ definition, the azimuth, the orientation and the initial heading pass. In `test-
 - [x] Review and merge #195. Merged on 2026-12-28 (4728c6c).
 - [x] Decide #196: `fromW2SE` becomes `fromENU2SE`, following the naming convention `from<Source>2<Target>`; the old name
       stays as a deprecated alias. `calc_heading_w` and `fromEG2W` are removed; no package of OpenSourceAWE uses them.
-- [ ] Merge the pull request for #196 (branch `rename-fromW2SE`) before the release. Later the removal would need another
-      breaking one.
+- [ ] Merge #206, which implements #196, before the release. Later the removal would need another breaking one.
 - [ ] Release as 0.15.0: set the version in `Project.toml`, and the version and date in the changelog.
 - [ ] Allow 0.15 and release a patch version: KitePodModels, WinchModels, WinchControllers, AtmosphericModels,
       KiteViewers. The first four do not use a heading, a course or `azimuth_east` in `src`, so only the bound changes.
