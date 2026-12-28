@@ -5,7 +5,7 @@ SPDX-License-Identifier: MIT
 
 # Move to the new angle conventions of KiteUtils
 
-Status of the facts below: 2026-12-27; releases, step 1 and step 2 updated on 2026-12-28.
+Status of the facts below: 2026-12-27; releases and steps 1 to 3 updated on 2026-12-28.
 
 ## Goal
 
@@ -62,6 +62,7 @@ quaternion, and the direction in which a positive steering signal turns the kite
 ## Step 2: KiteModels on KiteUtils 0.14 (#354)
 
 **Done:** #354 was merged on 2026-12-28 (c1083b7d) and #357 is closed. The test suite passed on Julia 1.13 and 1.14.
+The full CI run on `main` passed as well, except for macOS, where GitHub had no free runner.
 KiteModels is not released until #362 is merged too.
 
 KiteViewers 0.7.1, the last missing release, is out since 2026-12-28. KitePodModels 0.4.3, WinchModels 0.3.14, WinchControllers 0.6.6 and
@@ -82,9 +83,11 @@ definition, the azimuth, the orientation and the initial heading pass. In `test-
 ## Step 3: KiteUtils 0.15.0
 
 - [x] Review and merge #195. Merged on 2026-12-28 (4728c6c).
-- [ ] Decide #196 (rename `fromW2SE`, keep `calc_heading_w` and `fromEG2W`?) before the release. Later it would need
-      another breaking one.
-- [ ] Release as 0.15.0.
+- [x] Decide #196: `fromW2SE` becomes `fromENU2SE`, following the naming convention `from<Source>2<Target>`; the old name
+      stays as a deprecated alias. `calc_heading_w` and `fromEG2W` are removed; no package of OpenSourceAWE uses them.
+- [ ] Merge the pull request for #196 (branch `rename-fromW2SE`) before the release. Later the removal would need another
+      breaking one.
+- [ ] Release as 0.15.0: set the version in `Project.toml`, and the version and date in the changelog.
 - [ ] Allow 0.15 and release a patch version: KitePodModels, WinchModels, WinchControllers, AtmosphericModels,
       KiteViewers. The first four do not use a heading, a course or `azimuth_east` in `src`, so only the bound changes.
 - [ ] KiteGeometry: #71 removes its own `calc_heading` and uses that of KiteUtils. It needs a release that allows 0.15,
@@ -189,8 +192,9 @@ directly in `output/` are from June to November 2026, made before KiteModels 0.1
 
 ## Other packages
 
-They need the same change later and do not block this plan: V3Kite (#97, #99) and SymbolicAWEModels (#455), which both still
-allow only KiteUtils 0.13.
+They need the same change later and do not block this plan: V3Kite (#97, #99), which still allows only KiteUtils 0.13,
+SymbolicAWEModels (#455), which allows 0.14.2 and later 0.14 versions, and HybridWings, which allows only 0.11.9 and later
+0.11 versions; its `calc_heading` passes a wind direction and has to be adapted.
 
 ## Open questions
 
