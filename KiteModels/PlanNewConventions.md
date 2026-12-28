@@ -5,7 +5,7 @@ SPDX-License-Identifier: MIT
 
 # Move to the new angle conventions of KiteUtils
 
-Status of the facts below: 2026-12-27; releases and step 1 updated on 2026-12-28.
+Status of the facts below: 2026-12-27; releases, step 1 and step 2 updated on 2026-12-28.
 
 ## Goal
 
@@ -61,16 +61,19 @@ quaternion, and the direction in which a positive steering signal turns the kite
 
 ## Step 2: KiteModels on KiteUtils 0.14 (#354)
 
+**Done:** #354 was merged on 2026-12-28 (c1083b7d) and #357 is closed. The test suite passed on Julia 1.13 and 1.14.
+KiteModels is not released until #362 is merged too.
+
 KiteViewers 0.7.1, the last missing release, is out since 2026-12-28. KitePodModels 0.4.3, WinchModels 0.3.14, WinchControllers 0.6.6 and
 AtmosphericModels 0.3.14 already allow KiteUtils 0.14.
 
-- [ ] Merge `main` into the branch. Only `CHANGELOG.md` conflicts; the entries go below `### Unreleased`.
-- [ ] `KiteUtils = "0.14.1"`. The per-wing fields do not exist in 0.14.0. The same bound in `docs/Project.toml`, where the
+- [x] Merge `main` into the branch. Only `CHANGELOG.md` conflicts; the entries go below `### Unreleased`.
+- [x] `KiteUtils = "0.14.1"`. The per-wing fields do not exist in 0.14.0. The same bound in `docs/Project.toml`, where the
       long list of old versions goes away.
-- [ ] **`KiteGeometry = "0.8.3"`, new since #327.** The current bound `"0.3.2"` cannot be combined with KiteUtils 0.14;
+- [x] **`KiteGeometry = "0.8.3"`, new since #327.** The current bound `"0.3.2"` cannot be combined with KiteUtils 0.14;
       KiteGeometry allows it from 0.4.0 on. No change of the code was needed in a trial (see below).
-- [ ] Update both default manifests (Julia 1.13 and 1.14).
-- [ ] Merge, close #357, do not release yet.
+- [x] Update both default manifests (Julia 1.13 and 1.14).
+- [x] Merge, close #357, do not release yet.
 
 Trial with the current `main`, KiteUtils 0.14.2, KiteGeometry 0.8.3 and Julia 1.14, without #354: the tests of the system
 definition, the azimuth, the orientation and the initial heading pass. In `test-update-sys-state.jl` one test fails with
