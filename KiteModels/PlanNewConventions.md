@@ -180,7 +180,10 @@ directly in `output/` are from June to November 2026, made before KiteModels 0.1
 - **Silent sign errors in the code and data of users.** Removed keywords give an error, but a negated heading, a nonzero
   `headings` entry or `heading_upper_turn: 335` in a user's own file does not. The planner could reject
   `heading_upper_turn > 180` with a clear message; this is a small addition to #90 and recommended.
-- **Old logs look mirrored.** Nothing in a log says which convention it uses. The changelog has to mention it.
+- **Old logs look mirrored.** `load_log` does not convert the heading and the course. An `.arrow` log written by KiteUtils
+  0.13 or later has the version in its metadata (`load_log(name).metadata["kiteutils_version"]`), so old and new logs can be
+  told apart. An automatic conversion is not safe, because SymbolicAWEModels already uses the new sign. The changelog of
+  #195 mentions it.
 - **Many small releases.** Six packages have to allow KiteUtils 0.15 before #362 can be tested in CI. Until then test with
   local checkouts.
 
