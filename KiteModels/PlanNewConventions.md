@@ -145,7 +145,7 @@ Done in KiteViewers #79, merged 2026-12-29:
 - [x] `data/tmp_parking.arrow` is noted in `data/README.md`. Its heading already follows the new convention; its azimuth has
       the opposite sign, and its course is shifted by 180°.
 - [x] `examples/show_messages.jl` (#70) fills the state by field name.
-- [ ] Merge and release. Merged; the registration of 0.7.3 is pending (2026-12-29).
+- [x] Merge and release. Released as 0.7.3, registered on 2026-12-29.
 
 ## Verification
 
